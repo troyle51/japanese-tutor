@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="92" fill="#0a0a0f"/>
+<rect width="512" height="512" rx="92" fill="none" stroke="#ffb7c5" stroke-width="8" opacity="0.5"/>
+<text x="50%" y="52%" font-family="Noto Sans JP,Hiragino Sans,sans-serif" font-size="230" font-weight="700" fill="#ffb7c5" text-anchor="middle" dominant-baseline="middle">語</text>
+<text x="471" y="471" font-size="67" text-anchor="end" dominant-baseline="auto">🌸</text>
+</svg>

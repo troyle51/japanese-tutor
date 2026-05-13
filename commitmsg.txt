@@ -1,0 +1,1 @@
+fix: block numbers display, flip card backface, page-level reading/romaji toggles, TS toggle type fix

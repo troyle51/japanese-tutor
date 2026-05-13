@@ -8,6 +8,8 @@ export default function DailyVocabPage() {
   const [currentBlock, setCurrentBlock] = useState(1)
   const [knownWords, setKnownWords] = useState<Set<number>>(new Set())
   const [selectedBlock, setSelectedBlock] = useState<VocabBlock | null>(null)
+  const [showReading, setShowReading] = useState(true)
+  const [showRomaji, setShowRomaji] = useState(false)
 
   useEffect(() => {
     const savedDay = localStorage.getItem('jp_currentDay')
@@ -59,7 +61,7 @@ export default function DailyVocabPage() {
           </div>
         </div>
         <ProgressBar current={knownWords.size} total={20} color="green" />
-        <div className="grid grid-cols-10 gap-1.5">
+        <div className="grid grid-cols-10 gap-1">
           {vocabBlocks.map((_, i) => {
             const num = i + 1
             const isActive = num === currentBlock
@@ -67,7 +69,7 @@ export default function DailyVocabPage() {
             const isComplete = savedKnown === 20
             return (
               <button key={num} onClick={() => setCurrentBlock(num)}
-                className={`aspect-square rounded-md text-xs font-bold transition-all ${
+                className={`h-8 w-full rounded-md text-xs font-bold transition-all tabular-nums leading-none ${
                   isActive ? 'bg-[#ffb7c5] text-[#0a0a0f]'
                   : isComplete ? 'bg-[#00ff88]/20 text-[#00ff88] border border-[#00ff88]/30'
                   : 'bg-[#1a1a28] text-[#6b7280] hover:text-[#e2e8f0] hover:bg-[#1f1f32]'
@@ -92,15 +94,26 @@ export default function DailyVocabPage() {
       </div>
 
       <div>
-        <div className="flex items-center justify-between mb-4">
+        <div className="flex items-center justify-between mb-3">
           <h2 className="text-[#e2e8f0] font-semibold">
             Block {currentBlock}: <span className="text-[#ffb7c5] japanese">{block.theme}</span>
           </h2>
           <span className="text-[#6b7280] text-sm">{knownWords.size}/20 known</span>
         </div>
+        {/* Page-level display toggles */}
+        <div className="flex gap-2 mb-4">
+          <button onClick={() => setShowReading(!showReading)}
+            className={`px-3 py-1.5 text-xs rounded-lg border transition-all ${
+              showReading ? 'border-[#ffb7c5]/40 bg-[#ffb7c5]/10 text-[#ffb7c5]' : 'border-[#1a1a28] text-[#6b7280] hover:text-[#e2e8f0]'
+            }`}>読み (Reading)</button>
+          <button onClick={() => setShowRomaji(!showRomaji)}
+            className={`px-3 py-1.5 text-xs rounded-lg border transition-all ${
+              showRomaji ? 'border-[#00d4ff]/40 bg-[#00d4ff]/10 text-[#00d4ff]' : 'border-[#1a1a28] text-[#6b7280] hover:text-[#e2e8f0]'
+            }`}>Romaji</button>
+        </div>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
           {block.words.map((word, idx) => (
-            <WordCard key={idx} word={word} index={idx} isKnown={knownWords.has(idx)} onToggleKnown={(k) => toggleKnown(idx, k)} />
+            <WordCard key={idx} word={word} index={idx} isKnown={knownWords.has(idx)} onToggleKnown={(k) => toggleKnown(idx, k)} showReading={showReading} showRomaji={showRomaji} />
           ))}
         </div>
       </div>

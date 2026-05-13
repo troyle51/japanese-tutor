@@ -28,10 +28,10 @@ export default function SlangHangPage() {
           <p className="text-[#94a3b8] text-sm">{selected.setting}</p>
         </div>
         <div className="flex gap-2 flex-wrap">
-          {[['Reading', showReading, () => setShowReading(!showReading), 'ffb7c5'], ['Romaji', showRomaji, () => setShowRomaji(!showRomaji), '00d4ff'], ['Translation', showTranslation, () => setShowTranslation(!showTranslation), 'ffd700']].map(([label, active, toggle, color]) => (
-            <button key={String(label)} onClick={toggle as () => void}
+          {([['Reading', showReading, () => setShowReading(!showReading), 'ffb7c5'], ['Romaji', showRomaji, () => setShowRomaji(!showRomaji), '00d4ff'], ['Translation', showTranslation, () => setShowTranslation(!showTranslation), 'ffd700']] as [string, boolean, () => void, string][]).map(([label, active, toggle, color]) => (
+            <button key={label} onClick={toggle}
               className={`px-4 py-2 rounded-lg text-sm border transition-all ${active ? `border-[#${color}]/40 bg-[#${color}]/10 text-[#${color}]` : 'border-[#1a1a28] text-[#6b7280] hover:text-[#e2e8f0]'}`}>
-              {String(label)}
+              {label}
             </button>
           ))}
           <div className="ml-auto text-[#6b7280] text-sm self-center">{revealed} / {selected.messages.length}</div>

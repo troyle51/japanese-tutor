@@ -9,6 +9,8 @@ export default function VocabStoryPage() {
   const [showRomaji, setShowRomaji] = useState(false)
   const [showTranslation, setShowTranslation] = useState(false)
 
+  type ToggleItem = [string, boolean, () => void, string]
+
   const story = selectedBlock ? vocabStories.find(s => s.block === selectedBlock) : null
   const block = selectedBlock ? vocabBlocks[selectedBlock - 1] : null
 
@@ -43,10 +45,10 @@ export default function VocabStoryPage() {
                 <p className="text-[#6b7280] text-sm mt-0.5">{story.titleEnglish}</p>
               </div>
               <div className="flex gap-2 flex-wrap">
-                {[['Reading', showReading, () => setShowReading(!showReading), 'ffb7c5'], ['Romaji', showRomaji, () => setShowRomaji(!showRomaji), '00d4ff'], ['English', showTranslation, () => setShowTranslation(!showTranslation), 'ffd700']].map(([label, active, toggle, color]) => (
-                  <button key={String(label)} onClick={toggle as () => void}
+                {([['Reading', showReading, () => setShowReading(!showReading), 'ffb7c5'], ['Romaji', showRomaji, () => setShowRomaji(!showRomaji), '00d4ff'], ['English', showTranslation, () => setShowTranslation(!showTranslation), 'ffd700']] as ToggleItem[]).map(([label, active, toggle, color]) => (
+                  <button key={label} onClick={toggle}
                     className={`px-3 py-1.5 rounded-lg text-sm border transition-all ${active ? `border-[#${color}]/40 bg-[#${color}]/10 text-[#${color}]` : 'border-[#1a1a28] text-[#6b7280] hover:text-[#e2e8f0]'}`}>
-                    {String(label)}
+                    {label}
                   </button>
                 ))}
               </div>
